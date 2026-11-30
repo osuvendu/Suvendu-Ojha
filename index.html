@@ -460,9 +460,11 @@ html.js .hero-panel .chip:nth-child(3){animation-delay:.69s;}
 html.js .hero-panel .chip:nth-child(4){animation-delay:.76s;}
 html.js .hline em{box-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;
   background:linear-gradient(var(--t-amber-ico),var(--t-amber-ico)) no-repeat 0 100%/100% .42em;animation:sweep .9s var(--ease) 1.05s backwards;}
-.fxbar{position:absolute;right:clamp(12px,1.6vw,22px);bottom:clamp(10px,1.2vw,18px);z-index:3;display:none;align-items:center;
-  justify-content:flex-end;gap:10px;flex-wrap:wrap;max-width:min(44%,500px);}
+.fxbar{position:relative;right:auto;bottom:auto;z-index:3;display:none;align-items:center;
+  justify-content:flex-end;gap:10px;flex-wrap:wrap;width:100%;max-width:100%;margin-top:clamp(12px,1.6vw,22px);
+  padding-top:12px;border-top:1px solid var(--p-line);}
 html.js .fxbar{display:flex;animation:fadeIn 1s ease 1.2s backwards;}
+.fxhint{flex:1 1 260px;}
 .fxhint{font-size:.66rem;line-height:1.45;color:var(--ink-3);text-align:right;flex:1 1 200px;}
 .fxhint b{color:var(--ink-2);font-weight:800;}
 .fxbtn{background:var(--surface);border:1px solid var(--p-line);color:var(--ink-2);font:inherit;font-size:.66rem;font-weight:800;
@@ -652,7 +654,7 @@ html.js .cov{cursor:zoom-in;}
 html.scene-fast .research-object__spin{animation-duration:6s!important;}
 html.scene-fast .research-object{animation-duration:2.8s!important;}
 html.js .research-object.dragging .research-object__depth{transition:none;}
-.fxbar{max-width:min(54%,660px);}
+.fxbar{max-width:100%;}
 .fxbtn[aria-pressed="true"]{background:var(--t-violet-bg);border-color:var(--t-violet-line);color:var(--a-violet);}
 
 @media (max-width:760px){
@@ -957,12 +959,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
       </div>
       <div class="prule"></div>
       <p class="sintro">My research interests focus on three connected areas of bacterial physiology and antimicrobial research.</p>
-      <div class="scene-controls" aria-label="3D illustration controls">
-        <div class="scene-controls__intro"><span class="scene-live" aria-hidden="true"></span><span><b>Interactive 3D models</b><small>Drag an object to rotate it · use arrow keys when focused</small></span></div>
-        <div class="scene-controls__actions">
-          <button class="scene-btn" id="sceneResetBtn" type="button">Reset views</button>
-        </div>
-      </div>
     </div>
     <div class="vgrid">
       <article class="vcard k-violet reveal vis tilt">
@@ -1043,7 +1039,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
         </div>
       </div>
       <div class="prule"></div>
-      <p class="sintro">A selection of published work from my research on efflux-mediated resistance and biofilm-associated survival in bacterial pathogens.</p>
     </div>
     <div class="vgrid">
       <article class="vcard k-violet reveal vis tilt">
@@ -1134,7 +1129,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
         </div>
       </div>
       <div class="prule"></div>
-      <p class="sintro">Newest first, author position in bold. Manuscripts in preparation are listed at the end.</p>
     </div>
 
     <div class="pfilter reveal vis" id="pfilter" role="group" aria-label="Filter publications">
@@ -1287,7 +1281,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
         </div>
       </div>
       <div class="prule"></div>
-      <p class="sintro">Both arising directly from my doctoral screening and mechanism work.</p>
     </div>
     <div class="pgrid">
       <article class="pcard k-green reveal vis tilt" data-tilt="4">
@@ -1339,7 +1332,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
         </div>
       </div>
       <div class="prule"></div>
-      <p class="sintro">From primary screen to in vivo validation, with the biophysics and imaging in between.</p>
     </div>
     <div class="skills">
       <article class="sk k-blue reveal vis tilt"><span class="num">01</span><h3>Screening &amp; discovery</h3><p>FDA-approved and LOPAC library screening for efflux, biofilm and combination activity, with the analysis pipelines and hit-triage criteria behind them.</p></article>
@@ -1375,7 +1367,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
         </div>
       </div>
       <div class="prule"></div>
-      <p class="sintro">Research presentation awards and competitive national examination achievements.</p>
     </div>
     <div class="cards">
       <article class="ic k-amber reveal vis tilt">
@@ -1420,7 +1411,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
         </div>
       </div>
       <div class="prule"></div>
-      <p class="sintro">Selected poster presentations at national and international scientific meetings.</p>
     </div>
     <div class="cards">
       <article class="ic k-teal reveal vis tilt">
@@ -1756,14 +1746,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
 
   /* ---------- interactive CSS 3D research models ---------- */
   var modelNodes = [].slice.call(document.querySelectorAll('.research-object'));
-  var sceneResetBtn = $('sceneResetBtn');
-  function resetResearchModels(){
-    modelNodes.forEach(function(node){
-      node.style.setProperty('--obj-rx','-12deg');
-      node.style.setProperty('--obj-ry','0deg');
-      node.classList.remove('dragging');
-    });
-  }
   modelNodes.forEach(function(node){
     var dragModel = null, rx = -12, ry = 0;
     function writeRotation(){
@@ -1802,8 +1784,6 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
       if (changed){ e.preventDefault(); writeRotation(); }
     });
   });
-  if (sceneResetBtn) sceneResetBtn.addEventListener('click', resetResearchModels);
-
   /* ---------- hero: interactive 3D schematic (canvas, no libraries) ----------
      A staphylococcal cluster you can rotate. Amber hexagons are antibiotic molecules:
      with efflux running they are thrown back out and the cluster keeps dividing;
