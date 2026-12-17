@@ -273,6 +273,10 @@ body.edit-mode .upanel{display:flex;}
   font-family:var(--serif);font-size:1.05rem;font-weight:700;text-align:center;line-height:1.25;
   color:var(--p-acc);opacity:.7;padding:10px;}
 .cov.has .ph{display:none;}
+.cov .cover-refnote{position:absolute;z-index:3;left:8px;right:8px;bottom:8px;
+  padding:6px 8px;background:rgba(12,16,24,.78);color:#fff;font:600 .62rem/1.35 var(--sans);
+  letter-spacing:.02em;text-align:center;}
+
 .cov .shot{width:28px;height:28px;right:0;top:0;}
 .cov .shot::before{font-size:15px;}
 .ptwrap{background:var(--p-bg);border-bottom:1px solid var(--p-line);padding:14px 16px;}
@@ -290,6 +294,7 @@ a.ptitle:hover{color:var(--p-acc);text-decoration:underline;}
 .b-rev{background:var(--t-violet-bg);border-color:var(--t-violet-line);color:var(--a-violet)}
 .b-col{background:var(--t-amber-bg);border-color:var(--t-amber-line);color:var(--a-amber)}
 .b-prep{background:var(--bg);border-color:var(--line);color:var(--ink-3)}
+.b-comm{background:var(--t-teal-bg);border-color:var(--t-teal-line);color:var(--a-teal)}
 .b-grant{background:var(--t-green-bg);border-color:var(--t-green-line);color:var(--a-green)}
 .b-pat{background:var(--t-rose-bg);border-color:var(--t-rose-line);color:var(--a-rose)}
 .b-doi{background:var(--ink);border-color:var(--ink);color:var(--bg);text-decoration:none;}
@@ -1137,6 +1142,7 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
       <button type="button" class="pf" data-f="rev" aria-pressed="false">Reviews <i></i></button>
       <button type="button" class="pf" data-f="col" aria-pressed="false">Collaborative <i></i></button>
       <button type="button" class="pf" data-f="prep" aria-pressed="false">In preparation <i></i></button>
+      <button type="button" class="pf" data-f="comm" aria-pressed="false">In communication <i></i></button>
     </div>
 
     <div class="pgrid" id="pubGrid">
@@ -1255,6 +1261,50 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
           <p class="pwhy">This manuscript evaluates the marine cyanobacterial metabolites nhatrangin A and γ-butyrolactone as potential efflux inhibitors in clinically relevant resistant bacterial strains. The planned integrated approach combines in-vitro assessment with in-silico analysis to examine their activity and possible interactions with efflux-related targets.</p>
           <div class="grow"></div>
           <div class="pmeta"><span class="bdg b-prep">In preparation</span><span class="bdg b-col">Collaborative</span></div>
+        </div>
+      </article>
+
+
+      <!-- MANUSCRIPTS IN COMMUNICATION -->
+      <article class="pcard k-teal reveal vis tilt" data-tilt="4">
+        <div class="cov has" data-label="International Journal of Biological Macromolecules — representative journal cover reference" tabindex="0" role="button" aria-label="Enlarge representative International Journal of Biological Macromolecules cover reference">
+          <span class="covbg" aria-hidden="true"></span>
+          <img alt="Representative cover of International Journal of Biological Macromolecules" src="https://juser.fz-juelich.de/img/jcover/1483284-7.jpg">
+          <span class="cover-refnote">Representative journal cover · not the 2026 issue</span>
+          <label class="shot" title="Upload image"><input type="file" accept="image/*" aria-label="Upload image"></label>
+        </div>
+        <div class="ptwrap">
+          <span class="ptitle">KD025 potentiates cisplatin sensitivity in oral squamous cell carcinoma by dual targeting of RAN/RRM2 oncoproteins</span>
+        </div>
+        <div class="pcbody">
+          <p class="pauth">Biswal P, Biswal S, Patra J, Sahoo S, <b>Ojha S</b>, Behera SK, Behera DK, Beuria TK, Mallick B</p>
+          <div class="grow"></div>
+          <div class="pmeta">
+            <span class="pj">International Journal of Biological Macromolecules · 2026</span>
+            <span class="bdg b-comm">Manuscript in communication</span>
+            <span class="bdg b-col">Collaborative</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard k-teal reveal vis tilt" data-tilt="4">
+        <div class="cov has" data-label="Cell Press — illustrative cover reference; target journal not yet specified" tabindex="0" role="button" aria-label="Enlarge illustrative Cell Press cover reference">
+          <span class="covbg" aria-hidden="true"></span>
+          <img alt="Illustrative Cell journal cover used as a Cell Press visual reference; target journal not yet specified" src="https://images.squarespace-cdn.com/content/v1/635aa687ac5a872e586082f8/9863556c-8ba0-4a97-9d45-d5f467694db5/cover.tif.jpg?format=500w">
+          <span class="cover-refnote">Illustrative Cell Press reference · target journal not specified</span>
+          <label class="shot" title="Upload image"><input type="file" accept="image/*" aria-label="Upload image"></label>
+        </div>
+        <div class="ptwrap">
+          <span class="ptitle">Attenuating STAT1 function alleviates oncogenesis in tongue cancer via impaired nuclear translocation and reduced ISGylation of HLA-F</span>
+        </div>
+        <div class="pcbody">
+          <p class="pauth">Sruti Biswal, Priyajit Biswal, Stuti Biswal, Anthony Lalruatfela, Jeevan Patra, Abhijit Debnath, Jiban Jyoti Dash, Deepak Kumar Behera, Subham Kumar Behera, Trisha Chattopadhyay, Mirza Khalid Baig, Madan Mohan Mishra, Gajanan Kendre, <b>Suvendu Ojha</b>, Tushar Kant Beuria, Laxmipriya Prusty, Harekrushna Sahoo, Akhilesh Mishra, Bibekanand Mallick</p>
+          <div class="grow"></div>
+          <div class="pmeta">
+            <span class="pj">Cell Press Multi-Journal Submission · 2026</span>
+            <span class="bdg b-comm">Manuscript in communication</span>
+            <span class="bdg b-col">Collaborative</span>
+          </div>
         </div>
       </article>
 
@@ -2150,6 +2200,7 @@ html.js .research-object.dragging .research-object__depth{transition:none;}
       if (c.querySelector('.b-rev')) k.push('rev');
       if (c.querySelector('.b-col')) k.push('col');
       if (c.querySelector('.b-prep')) k.push('prep');
+      if (c.querySelector('.b-comm')) k.push('comm');
       return k;
     });
     var setF = function(f){
